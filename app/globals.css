@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F5F0EB;
+  --foreground: #2C2C2A;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #B8976A33;
+    color: #2C2C2A;
+  }
+
+  input:focus,
+  button:focus,
+  a:focus {
+    outline: 2px solid #B8976A;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-ivory px-6 py-3 font-dm font-medium tracking-wide hover:bg-gold-dark transition-colors duration-200 focus:ring-2 focus:ring-gold focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply border border-gold text-gold px-6 py-3 font-dm font-medium tracking-wide hover:bg-gold hover:text-ivory transition-colors duration-200;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .filter-chip {
+    @apply flex items-center gap-2 px-4 py-2 rounded-full border border-sand text-charcoal-light text-sm font-dm whitespace-nowrap cursor-pointer transition-all duration-200 hover:border-gold hover:text-gold select-none;
+  }
+
+  .filter-chip-active {
+    @apply bg-gold text-ivory border-gold;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gradient-to-r from-sand/30 via-cream to-sand/30 bg-[length:200%_100%];
+    animation: skeleton-loading 1.5s infinite;
+  }
+
+  .section-title {
+    @apply font-cormorant text-4xl md:text-5xl font-light text-charcoal tracking-wide;
+  }
+
+  .price-tag {
+    @apply font-cormorant text-2xl font-semibold text-charcoal;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
